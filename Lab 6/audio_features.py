@@ -323,3 +323,29 @@ def get_mfccs(x, sr, flen=1024, hop=256, n_mfcc=20):
   S = lbs.feature.melspectrogram(y=x, sr=sr, n_fft=flen, hop_length=hop)
   mfcc_frames = lbs.feature.mfcc(sr=sr, S=S, n_mfcc=n_mfcc)
   return mfcc_frames.T
+
+
+# Implementation
+def get_chroma_stft(x, sr, flen=1024, hop=256):
+  """
+  Computes the chromagram from a waveform (Chroma STFT)
+    ARGUMENTS:
+      x: audio data
+      sr: sampling rate
+      flen: frame length
+      hop: Hop length
+  """
+  chroma = lbs.feature.chroma_stft(y=x, sr=sr, n_fft=flen, hop_length=hop)
+  return chroma.T
+
+
+def get_chroma_cqt(x, sr, hop=256):
+  """
+  Computes the Constant-Q chromagram of an audio signal
+    ARGUMENTS:
+      x: audio data
+      sr: sampling rate
+      hop: Hop length
+  """
+  chroma_cqt = lbs.feature.chroma_cqt(y=x, sr=sr, hop_length=hop)
+  return chroma_cqt.T
