@@ -38,18 +38,18 @@ def extract_features(X,verbose = True):
     sr = lbs.get_samplerate(X[0])
     
     # Specify the number of features to extract
-    n_feat = 2
+    n_feat = 50
     
     # Generate empty feature matrix
     M = np.zeros((num_data,n_feat))
     
     # Feature extraction parameters
     # Frame length
-    flen = 512
+    flen = 4096
     # Number of subframes
     nsub = 10
     # Hop length
-    hop = 128
+    hop = 512
     # Threshold below reference to consider as silence (dB) 
     thr_db = 20
     
@@ -78,6 +78,15 @@ def extract_features(X,verbose = True):
         #
         #
         # >>>>> ADD CODE HERE
+        # Chroma STFT (12 pitch classes: mean and std across frames)
+        chroma_stft = af.get_chroma_stft(audio_data, sr=sr, flen=flen, hop=hop)
+        M[i, 2:14] = np.nanmean(chroma_stft, axis=0)
+        M[i, 14:26] = np.nanstd(chroma_stft, axis=0)
+
+        # Constant-Q Chromagram (12 pitch classes: mean and std across frames)
+        chroma_cqt = af.get_chroma_cqt(audio_data, sr=sr, hop=hop)
+        M[i, 26:38] = np.nanmean(chroma_cqt, axis=0)
+        M[i, 38:50] = np.nanstd(chroma_cqt, axis=0)
         #
         #
         ##########################################
@@ -155,4 +164,6 @@ plt.plot([0, 1], ls="--")
 plt.plot([0, 0], [1, 0] , c=".7"), plt.plot([1, 1] , c=".7")
 plt.ylabel('True Positive Rate')
 plt.xlabel('False Positive Rate')
+print('AUC:', np.round(auc_svm, 3))
+plt.savefig('roc_curve.png')
 plt.show()
