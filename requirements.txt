@@ -9,3 +9,6 @@ torchvision
 pillow
 opencv-python-headless
 librosa
+torchaudio
+soundfile
+transformers
