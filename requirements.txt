@@ -12,3 +12,4 @@ librosa
 torchaudio
 soundfile
 transformers
+torchcodec
